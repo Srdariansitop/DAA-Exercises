@@ -59,7 +59,12 @@
   <aside class="panel">
     <div class="budget">
       <label for="kRange">Presupuesto <b>k</b> = <span id="kVal">2</span> instalaciones</label>
-      <input id="kRange" type="range" min="0" max="3" step="1" value="2">
+      <div class="kctl">
+        <button class="kbtn" id="kMinus" type="button" aria-label="Una instalación menos" title="Una menos">−</button>
+        <input id="kRange" type="range" min="0" max="3" step="1" value="2">
+        <button class="kbtn" id="kPlus" type="button" aria-label="Una instalación más" title="Una más">+</button>
+      </div>
+      <div class="kscale"><span>0</span><span id="kHint">arrastra o usa − / +</span><span id="kMax">3</span></div>
     </div>
 
     <div id="tabBody" class="body"></div>

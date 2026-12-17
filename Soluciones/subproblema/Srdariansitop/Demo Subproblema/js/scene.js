@@ -270,7 +270,8 @@
       Object.keys(st.inst.hours[st.focusHour].a).forEach(function (j) { if (st.inst.hours[st.focusHour].a[j] > 0) contrib[j] = 1; });
     }
     st.houses.forEach(function (h, i) {
-      if (st.sel && st.sel.type === 'house' && st.sel.i === i) ring(R, h.x, h.z, 4.7, '#3d7bff', 0.9, 0.22);
+      if (st.pending && st.pending.indexOf(i) >= 0) ring(R, h.x, h.z, 4.8, '#ff8a1f', 0.95, 0.26);
+      else if (st.sel && st.sel.type === 'house' && st.sel.i === i) ring(R, h.x, h.z, 4.7, '#3d7bff', 0.9, 0.22);
       else if (st.hover === 'h:' + i) ring(R, h.x, h.z, 4.5, '#ffffff', 0.7, 0.16);
       else if (contrib[i]) ring(R, h.x, h.z, 4.5, '#ffd24a', 0.55, 0.14);
       if (st.optSet && st.optSet.indexOf(i) >= 0) ring(R, h.x, h.z, 4.1, '#2fbf5a', 0.95, 0.2);

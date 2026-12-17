@@ -175,19 +175,24 @@
 
   /* ---------- analisis y cambios de estado ---------- */
   function analyse() { an = { greedy: C.greedy(st.inst), opt: C.optimal(st.inst) }; }
+  function paintK() {
+    var kr = $('kRange'), mx = +kr.max || 1, pct = mx > 0 ? (100 * (+kr.value) / mx) : 0;
+    kr.style.setProperty('--fill', pct + '%'); $('kMax').textContent = String(kr.max);
+    $('kMinus').disabled = +kr.value <= +kr.min; $('kPlus').disabled = +kr.value >= mx;
+  }
   function afterGraphChange() {
     var inst = st.inst;
     inst.k = Math.max(0, Math.min(inst.k, inst.n));
     if (st.X.length > inst.k) st.X = st.X.slice(0, inst.k);
     var kr = $('kRange');
     kr.max = String(Math.max(inst.n, 1)); kr.value = String(inst.k);
-    $('kVal').textContent = String(inst.k);
+    $('kVal').textContent = String(inst.k); paintK();
     st.gains = null; st.pick = null; st.optSet = null; st.log = []; st.showOpt = false;
     analyse(); renderTab(); renderStats(); renderInspector();
   }
   function touchX() {
-    token++; st.gains = null; st.pick = null; st.optSet = null;
-    renderStats(); renderInspector();
+    token++; st.gains = null; st.pick = null; st.optSet = null; st.showOpt = false;
+    renderTab(); renderStats(); renderInspector();
   }
   function toast(msg) {
     var t = $('toast'); t.textContent = msg; t.hidden = false;
@@ -227,23 +232,38 @@
     }
     st.houses.push({ x: x, z: z, rot: 0 }); st.inst.n++; token++; afterGraphChange();
   }
+  function listEs(p) {
+    var n = p.map(function (x) { return String(x + 1); });
+    return n.length < 2 ? n.join('') : n.slice(0, -1).join(', ') + ' y ' + n[n.length - 1];
+  }
   function connect(j) {
-    if (st.pending == null) { st.pending = j; toast('Casa ' + (j + 1) + ' elegida. Ahora haz clic en la otra casa.'); return; }
-    var a = st.pending; st.pending = null;
-    if (a === j) return;
+    var p = st.pending || [], at = p.indexOf(j);
+    if (at >= 0) p.splice(at, 1); else p.push(j);
+    st.pending = p; renderHud();
+  }
+  function connectCancel() { st.pending = []; renderHud(); }
+  function connectCommit() {
+    var p = (st.pending || []).slice().sort(function (x, y) { return x - y; });
+    if (p.length < 2) { toast('Elige al menos 2 casas.'); return; }
     var hrs = st.inst.hours, found = -1;
     hrs.forEach(function (hr, i) {
-      var ks = Object.keys(hr.a).filter(function (q) { return hr.a[q] > 0; }).map(Number);
-      if (ks.length === 2 && ks.indexOf(a) >= 0 && ks.indexOf(j) >= 0 && hr.d === 1 && hr.w === 1) found = i;
+      var ks = Object.keys(hr.a).filter(function (q) { return hr.a[q] > 0; }).map(Number).sort(function (x, y) { return x - y; });
+      if (hr.d === 1 && hr.w === 1 && ks.length === p.length &&
+          ks.every(function (q, x) { return q === p[x] && hr.a[q] === 1; })) found = i;
     });
-    if (found >= 0) { hrs.splice(found, 1); toast('Hora entre las casas ' + (a + 1) + ' y ' + (j + 1) + ' eliminada.'); }
-    else {
-      var t = nextSlot();
-      if (t < 0) { toast('Máximo ' + MAXH + ' horas: una por cada hora del día.'); return; }
-      var o = {}; o[a] = 1; o[j] = 1; hrs.push({ d: 1, w: 1, a: o, t: t });
-      toast('Hora creada entre las casas ' + (a + 1) + ' y ' + (j + 1) + ' (' + t + '–' + (t + 1) + ' h).');
+    st.pending = [];
+    if (found >= 0) {
+      hrs.splice(found, 1); st.sel = null; token++; afterGraphChange();
+      toast('Hora de las casas ' + listEs(p) + ' eliminada.'); return;
     }
+    var t = nextSlot();
+    if (t < 0) { toast('Máximo ' + MAXH + ' horas: una por cada hora del día.'); renderHud(); return; }
+    var o = {}; p.forEach(function (q) { o[q] = 1; });
+    hrs.push({ d: 1, w: 1, a: o, t: t });
     token++; afterGraphChange();
+    selectHour(hrs.length - 1, true);
+    toast('Hora creada con las casas ' + listEs(p) + ' (' + t + '–' + (t + 1) + ' h).' +
+      (p.length > 2 ? ' Ya no es un grafo: ajusta d, w y los aportes en el panel.' : ''));
   }
 
   /* ---------- voraz y optimo ---------- */
@@ -263,7 +283,7 @@
     if (st.X.length >= q) { toast('El presupuesto ya está usado (k = ' + st.inst.k + ').'); return; }
     var step = C.greedyStep(st.inst, st.X);
     if (step.pick < 0) return;
-    st.gains = step.gains; st.pick = step.pick; st.optSet = null;
+    st.gains = step.gains; st.pick = step.pick; st.optSet = null; st.showOpt = false;
     var my = ++token;
     renderStats();
     setTimeout(function () {
@@ -282,7 +302,11 @@
       greedyStep(function () { setTimeout(loop, 450); });
     })();
   }
-  function showOpt() { st.showOpt = true; st.optSet = an.opt.set.slice(); renderTab(); renderStats(); }
+  function showOpt() {
+    if (st.showOpt) { st.showOpt = false; st.optSet = null; }
+    else { st.showOpt = true; st.optSet = an.opt.set.slice(); }
+    renderTab(); renderStats();
+  }
   function applyOpt() { st.showOpt = true; st.optSet = an.opt.set.slice(); applySeq(an.opt.set, 380); renderTab(); }
   function findCover() {
     var cov = C.hasVertexCover(st.inst);
@@ -328,6 +352,15 @@
   }
   function renderHudEdit() {
     var el = $('hudEdit'), inst = st.inst, s = st.sel;
+    if (st.tool === 'connect') {
+      var pp = (st.pending || []).slice().sort(function (x, y) { return x - y; });
+      el.className = 'hud-edit on';
+      el.innerHTML = '<span><b>Conectar:</b> ' + (pp.length ? 'casas ' + listEs(pp) : 'toca las casas que alimentarán una misma hora') + '</span>' +
+        '<button class="mini" data-act="connectOk"' + (pp.length < 2 ? ' disabled' : '') + '>Crear hora</button>' +
+        (pp.length ? '<button class="mini" data-act="connectCancel">Cancelar</button>' : '') +
+        '<span>' + (pp.length > 2 ? 'Con 3 o más casas ya no es un grafo: es el problema general.' : 'Con 2 casas es una arista del grafo.') + '</span>';
+      return;
+    }
     if (!s || s.type !== 'hour' || !inst.hours[s.i]) {
       el.className = 'hud-edit' + (inst.hours.length < 24 ? ' on' : '');
       el.innerHTML = '<button class="mini" data-act="addHour" title="Añadir una hora crítica">+ Hora</button><span>Toca una ficha para editar su hora, demanda y peso.</span>';
@@ -376,12 +409,12 @@
     var body = $('tabBody'), scroll = body.scrollTop, inst = st.inst, h = '', top = '';
     var graph = C.isGraphForm(inst), q = Math.min(inst.k, inst.n);
     top += '<h2>CCH-S en una maqueta</h2>' +
-      '<p>Elige dónde instalar paneles (k a la vez) para cubrir las horas críticas. La energía de una hora <b>satura</b>: lo que supera su demanda se pierde. Edita la maqueta con las herramientas de la izquierda y prueba las acciones de abajo.</p>';
+      '<p>Elige dónde instalar paneles (k a la vez) para cubrir las horas críticas.</p>';
     var log = st.log.length ? '<ol class="log">' + st.log.map(function (s) { return '<li>' + s.replace(/^Paso \d+: /, '') + '</li>'; }).join('') + '</ol>' : '';
     h += '<div class="group"><label class="glabel" for="exSel">Ejemplo</label><select id="exSel" class="btn" data-sel="example" aria-label="Ejemplo">' +
       opts(EXAMPLES, st.example || 'sat') + '</select><button class="btn" data-act="clearX">Quitar paneles</button></div>' +
       '<div class="group"><span class="glabel">Voraz</span><button class="btn" data-act="greedyStep">Paso a paso</button><button class="btn" data-act="greedyAll">Completo</button></div>' +
-      '<div class="group"><span class="glabel">Óptimo</span><button class="btn" data-act="showOpt">Mostrar</button><button class="btn" data-act="applyOpt">Instalar</button></div>' +
+      '<div class="group"><span class="glabel">Óptimo</span><button class="btn" data-act="showOpt">' + (st.showOpt ? 'Ocultar' : 'Mostrar') + '</button><button class="btn" data-act="applyOpt">Instalar</button></div>' +
       (graph ? '<div class="group"><span class="glabel">Grafo</span><button class="btn" data-act="findCover">Buscar cobertura de vértices</button></div>' : '') +
       log;
     h = top + h;
@@ -398,11 +431,9 @@
     if (st.showOpt && an) {
       var g = an.greedy, o = an.opt, ratio = o.value > 0 ? g.value / o.value : 1, b = C.guarantee(inst);
       var okb = g.value + 1e-9 >= b * o.value;
-      rows += '<tr><td>Óptimo exhaustivo</td><td>' + fmt(o.value) + ' · casas {' + o.set.map(function (x) { return x + 1; }).join(', ') + '}</td></tr>' +
-        '<tr><td>Voraz (desde cero)</td><td>' + fmt(g.value) + ' · casas {' + g.set.map(function (x) { return x + 1; }).join(', ') + '}</td></tr>' +
-        '<tr><td>Razón voraz / óptimo</td><td>' + (o.value > 0 ? ratio.toFixed(3) : '—') + '</td></tr>' +
-        '<tr><td>Garantía 1 − (1 − 1/q)<sup>q</sup></td><td>' + b.toFixed(3) + ' <span class="' + (okb ? 'ok' : 'no') + '">' + (okb ? '✓ cumplida' : '✗') + '</span></td></tr>' +
-        '<tr><td>Subconjuntos revisados</td><td>' + o.visited + '</td></tr>';
+      rows += '<tr><td>Óptimo</td><td>' + fmt(o.value) + ' · casas {' + o.set.map(function (x) { return x + 1; }).join(', ') + '}</td></tr>' +
+        '<tr><td>Voraz</td><td>' + fmt(g.value) + ' · casas {' + g.set.map(function (x) { return x + 1; }).join(', ') + '}</td></tr>' +
+        '<tr><td>Voraz / óptimo</td><td>' + (o.value > 0 ? ratio.toFixed(2) : '—') + ' <span class="' + (okb ? 'ok' : 'no') + '">' + (okb ? '≥' : '<') + ' ' + b.toFixed(2) + ' (garantía) ' + (okb ? '✓' : '✗') + '</span></td></tr>';
     }
     var html = '<table>' + rows + '</table>';
     if (true) {
@@ -427,20 +458,26 @@
         var free = slotFree(t, s.i);
         tOpts += '<option value="' + t + '"' + (t === hr.t ? ' selected' : '') + (free ? '' : ' disabled') + '>' + t + '–' + (t + 1) + ' h' + (free ? '' : ' (ocupada)') + '</option>';
       }
-      h = '<h3>Hora h' + (s.i + 1) + '</h3><div class="grid">' +
+      h = '<div class="ihead"><h3>Hora h' + (s.i + 1) + '</h3><button class="mini danger" data-act="delHour" title="Borrar esta hora">Borrar hora</button></div><div class="grid">' +
         '<label for="in-t">Hora del día</label><select id="in-t" class="btn" data-f="t">' + tOpts + '</select>' +
         '<label for="in-d">Demanda d</label><input id="in-d" type="number" min="0.5" step="0.5" value="' + hr.d + '" data-f="d">' +
         '<label for="in-w">Peso w</label><input id="in-w" type="number" min="0" step="0.5" value="' + hr.w + '" data-f="w">';
+      h += '<p class="sub">Casas que alimentan esta hora (desmarca una para quitarla)</p>';
       for (var j = 0; j < inst.n; j++) {
-        h += '<label for="in-a' + j + '">Aporte de la casa ' + (j + 1) + '</label><input id="in-a' + j + '" type="number" min="0" step="0.5" value="' + (hr.a[j] || 0) + '" data-f="a" data-j="' + j + '">';
+        var onj = hr.a[j] > 0;
+        h += '<label class="ck"><input type="checkbox" data-f="c" data-j="' + j + '"' + (onj ? ' checked' : '') + '> Casa ' + (j + 1) + '</label>' +
+          '<input id="in-a' + j + '" type="number" min="0" step="0.5" value="' + (onj ? hr.a[j] : 0) + '" data-f="a" data-j="' + j + '" aria-label="Aporte de la casa ' + (j + 1) + '"' + (onj ? '' : ' disabled') + '>';
       }
       h += '</div>';
     } else if (s.type === 'house' && s.i < inst.n) {
       var on = st.X.indexOf(s.i) >= 0;
       h = '<h3>Casa ' + (s.i + 1) + ' · ' + (on ? '<span class="ok">con panel</span>' : 'sin panel') + '</h3>' +
         '<div class="row"><button class="btn" data-act="toggleSel">' + (on ? 'Quitar panel' : 'Instalar panel') + '</button></div><div class="grid">';
+      h += '<p class="sub">Horas que esta casa alimenta (desmarca una para quitarla)</p>';
       inst.hours.forEach(function (hr2, i) {
-        h += '<label for="in-b' + i + '">Aporte a h' + (i + 1) + ' (' + hr2.t + '–' + (hr2.t + 1) + ' h)</label><input id="in-b' + i + '" type="number" min="0" step="0.5" value="' + (hr2.a[s.i] || 0) + '" data-f="b" data-i="' + i + '">';
+        var onb = hr2.a[s.i] > 0;
+        h += '<label class="ck"><input type="checkbox" data-f="bc" data-i="' + i + '"' + (onb ? ' checked' : '') + '> h' + (i + 1) + ' (' + hr2.t + '–' + (hr2.t + 1) + ' h)</label>' +
+          '<input id="in-b' + i + '" type="number" min="0" step="0.5" value="' + (onb ? hr2.a[s.i] : 0) + '" data-f="b" data-i="' + i + '" aria-label="Aporte a h' + (i + 1) + '"' + (onb ? '' : ' disabled') + '>';
       });
       h += '</div>';
     }
@@ -463,12 +500,12 @@
     var t = e.target.closest ? e.target.closest('[data-act],[data-tool]') : null;
     if (!t) return;
     if (t.dataset.tool) {
-      st.tool = t.dataset.tool; st.pending = null;
+      st.tool = t.dataset.tool; st.pending = []; renderHud();
       Array.prototype.forEach.call(document.querySelectorAll('.tool'), function (b) { b.classList.toggle('on', b === t); });
       var hints = {
         install: 'Clic en una casa: instalar o quitar el panel · arrastra el sol por su órbita para cambiar la hora',
         move: 'Arrastra una casa para moverla', add: 'Clic en el terreno para añadir una casa',
-        connect: 'Clic en dos casas para crear (o quitar) una hora entre ellas',
+        connect: 'Toca las casas que alimentarán una misma hora (2 o más) y pulsa «Crear hora»',
         delete: 'Clic en una casa para borrarla, o en una ficha de hora para borrar esa hora'
       };
       $('hint').textContent = hints[st.tool];
@@ -480,6 +517,8 @@
     else if (a === 'showOpt') showOpt();
     else if (a === 'applyOpt') applyOpt();
     else if (a === 'findCover') findCover();
+    else if (a === 'connectOk') connectCommit();
+    else if (a === 'connectCancel') connectCancel();
     else if (a === 'addHour') addHour();
     else if (a === 'delHour' && st.sel && st.sel.type === 'hour') removeHour(st.sel.i);
     else if (a === 'clearX') { st.X = []; st.install = {}; st.log = []; touchX(); renderTab(); }
@@ -500,6 +539,11 @@
         if (slotFree(nt, st.sel.i)) inst.hours[st.sel.i].t = nt; else toast('Esa hora del día ya está ocupada.');
         token++; renderStats(); renderInspector(); return;
       }
+      if (t.type === 'checkbox') {
+        if (st.sel.type === 'hour' && t.dataset.f === 'c') { var hc = inst.hours[st.sel.i], jj = +t.dataset.j; if (t.checked) hc.a[jj] = 1; else delete hc.a[jj]; }
+        else if (st.sel.type === 'house' && t.dataset.f === 'bc') { var hb = inst.hours[+t.dataset.i]; if (t.checked) hb.a[st.sel.i] = 1; else delete hb.a[st.sel.i]; }
+        token++; analyse(); st.gains = null; st.optSet = null; st.showOpt = false; renderTab(); renderStats(); renderInspector(); return;
+      }
       var v = Math.max(0, parseFloat(t.value) || 0);
       if (st.sel.type === 'hour') {
         var hr = inst.hours[st.sel.i];
@@ -510,14 +554,21 @@
         var h2 = inst.hours[+t.dataset.i];
         if (v > 0) h2.a[st.sel.i] = v; else delete h2.a[st.sel.i];
       }
-      token++; analyse(); st.gains = null; st.optSet = null; renderStats(); renderInspector();
+      token++; analyse(); st.gains = null; st.optSet = null; st.showOpt = false; renderTab(); renderStats(); renderInspector();
     }
   });
   $('kRange').addEventListener('input', function (e) {
-    st.inst.k = +e.target.value; $('kVal').textContent = String(st.inst.k);
+    st.inst.k = +e.target.value; $('kVal').textContent = String(st.inst.k); paintK();
     if (st.X.length > st.inst.k) { st.X = st.X.slice(0, st.inst.k); }
-    token++; st.gains = null; st.optSet = null; analyse(); renderTab(); renderStats();
+    token++; st.gains = null; st.optSet = null; st.showOpt = false; analyse(); renderTab(); renderStats();
   });
+  function stepK(d) {
+    var kr = $('kRange'), v = Math.max(+kr.min, Math.min(+kr.max, +kr.value + d));
+    if (v === +kr.value) return;
+    kr.value = String(v); kr.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  $('kMinus').addEventListener('click', function () { stepK(-1); });
+  $('kPlus').addEventListener('click', function () { stepK(1); });
   $('timeRange').addEventListener('input', function (e) {
     clock.t = +e.target.value; clock.playing = false; syncPlay(); updateHud.dragging = true;
   });
@@ -633,6 +684,7 @@
   }, { passive: false });
   canvas.addEventListener('keydown', function (e) {
     var c = R.cam, k = e.key, used = true;
+    if (st.tool === 'connect' && (k === 'Enter' || k === 'Escape')) { e.preventDefault(); if (k === 'Enter') connectCommit(); else connectCancel(); return; }
     if (k === 'ArrowLeft') c.yaw += 0.1; else if (k === 'ArrowRight') c.yaw -= 0.1;
     else if (k === 'ArrowUp') c.pitch += 0.08; else if (k === 'ArrowDown') c.pitch -= 0.08;
     else if (k === '+' || k === '=') c.dist *= 0.9; else if (k === '-') c.dist *= 1.1;
@@ -651,14 +703,14 @@
     }
     if (kind === 'h') {
       if (tool === 'delete') { removeHouse(idx); return; }
-      if (tool === 'connect') { st.sel = { type: 'house', i: idx }; connect(idx); renderInspector(); return; }
+      if (tool === 'connect') { st.sel = null; connect(idx); renderInspector(); return; }
       st.sel = { type: 'house', i: idx };
       if (tool === 'install') toggleHouse(idx); else renderInspector();
       renderInspector();
     } else if (kind === 'o') {
       if (tool === 'delete') { removeHour(idx); return; }
       selectHour(idx, false);
-    } else { st.sel = null; st.pending = null; renderInspector(); renderHud(); }
+    } else { st.sel = null; if (tool !== 'connect') st.pending = null; renderInspector(); renderHud(); }
   }
 
   function showTip(id, p) {
