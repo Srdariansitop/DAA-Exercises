@@ -458,7 +458,7 @@
         var free = slotFree(t, s.i);
         tOpts += '<option value="' + t + '"' + (t === hr.t ? ' selected' : '') + (free ? '' : ' disabled') + '>' + t + '–' + (t + 1) + ' h' + (free ? '' : ' (ocupada)') + '</option>';
       }
-      h = '<div class="ihead"><h3>Hora h' + (s.i + 1) + '</h3><button class="mini danger" data-act="delHour" title="Borrar esta hora">Borrar hora</button></div><div class="grid">' +
+      h = '<div class="ihead"><h3>Hora h' + (s.i + 1) + '</h3><span class="iact"><button class="mini danger" data-act="delHour" title="Borrar esta hora">Borrar hora</button><button class="mini" data-act="closeInsp" title="Cerrar este panel sin borrar nada" aria-label="Cerrar panel">✕ Cerrar</button></span></div><div class="grid">' +
         '<label for="in-t">Hora del día</label><select id="in-t" class="btn" data-f="t">' + tOpts + '</select>' +
         '<label for="in-d">Demanda d</label><input id="in-d" type="number" min="0.5" step="0.5" value="' + hr.d + '" data-f="d">' +
         '<label for="in-w">Peso w</label><input id="in-w" type="number" min="0" step="0.5" value="' + hr.w + '" data-f="w">';
@@ -471,7 +471,7 @@
       h += '</div>';
     } else if (s.type === 'house' && s.i < inst.n) {
       var on = st.X.indexOf(s.i) >= 0;
-      h = '<h3>Casa ' + (s.i + 1) + ' · ' + (on ? '<span class="ok">con panel</span>' : 'sin panel') + '</h3>' +
+      h = '<div class="ihead"><h3>Casa ' + (s.i + 1) + ' · ' + (on ? '<span class="ok">con panel</span>' : 'sin panel') + '</h3><button class="mini" data-act="closeInsp" title="Cerrar este panel sin borrar nada" aria-label="Cerrar panel">✕ Cerrar</button></div>' +
         '<div class="row"><button class="btn" data-act="toggleSel">' + (on ? 'Quitar panel' : 'Instalar panel') + '</button></div><div class="grid">';
       h += '<p class="sub">Horas que esta casa alimenta (desmarca una para quitarla)</p>';
       inst.hours.forEach(function (hr2, i) {
@@ -517,6 +517,7 @@
     else if (a === 'showOpt') showOpt();
     else if (a === 'applyOpt') applyOpt();
     else if (a === 'findCover') findCover();
+    else if (a === 'closeInsp') { st.sel = null; renderInspector(); renderHud(); }
     else if (a === 'connectOk') connectCommit();
     else if (a === 'connectCancel') connectCancel();
     else if (a === 'addHour') addHour();
@@ -684,6 +685,7 @@
   }, { passive: false });
   canvas.addEventListener('keydown', function (e) {
     var c = R.cam, k = e.key, used = true;
+    if (k === 'Escape' && st.tool !== 'connect' && st.sel) { st.sel = null; renderInspector(); renderHud(); return; }
     if (st.tool === 'connect' && (k === 'Enter' || k === 'Escape')) { e.preventDefault(); if (k === 'Enter') connectCommit(); else connectCancel(); return; }
     if (k === 'ArrowLeft') c.yaw += 0.1; else if (k === 'ArrowRight') c.yaw -= 0.1;
     else if (k === 'ArrowUp') c.pitch += 0.08; else if (k === 'ArrowDown') c.pitch -= 0.08;

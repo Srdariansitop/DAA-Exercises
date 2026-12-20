@@ -266,3 +266,4 @@ select.btn { padding-right: 6px; }
 .inspector .ck input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; margin: 0; }
 .inspector input[type=number]:disabled { opacity: .4; }
 .mini.danger:hover { border-color: #e5484d; color: #e5484d; }
+.inspector .iact { display: flex; gap: 6px; }
