@@ -1,0 +1,3 @@
+# Pregunta 9: 
+
+La prueba de Miller-Rabin para un impar $n > 3$ escribe $n - 1 = 2^s d$ con $d$ impar, elige $a$ al azar en $\{2, \dots, n-2\}$ y calcula $x = a^d \bmod n$. Si $x = 1$ o $x = n - 1$, responde "primo". Si no, eleva $x$ al cuadrado hasta $s - 1$ veces, y responde "primo" si en algún momento obtiene $n - 1$; si nunca, responde "compuesto". Impleméntala con `pow(a, d, n)`, y compara su respuesta con 10 rondas independientes contra una criba de Eratóstenes para todo $n$ impar con $5 \le n < 10^6$. Después, para cada compuesto impar menor que $10^4$, calcula la fracción exacta de bases $a \in \{2, \dots, n-2\}$ que lo declaran primo. ¿Cuál es la mayor fracción, y en qué $n$? ¿Qué hacen los compuestos del ejercicio 6 con esta prueba?

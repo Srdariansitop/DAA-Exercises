@@ -1,0 +1,3 @@
+# Pregunta 10: 
+
+Supón un algoritmo para un problema de decisión con error de dos lados: con probabilidad a lo sumo $1/3$ responde "sí" cuando la respuesta es "no", y con probabilidad a lo sumo $1/3$ responde "no" cuando es "sí". (a) Muestra con un ejemplo concreto que la regla de §7, "no si alguna ronda dice no", puede llevar el error hacia 1 cuando crece el número de rondas $k$. (b) Propón la regla de la mayoría sobre $k$ rondas independientes, con $k$ impar, y demuestra una cota de su error de la forma $c^k$ con $c < 1$, acotando la cola de una binomial término a término. (c) ¿Cuántas rondas pide tu cota para error menor que $10^{-9}$? (d) ¿Qué pasa con tu cota si el error de cada ronda es $1/2 - \varepsilon$ en lugar de $1/3$?

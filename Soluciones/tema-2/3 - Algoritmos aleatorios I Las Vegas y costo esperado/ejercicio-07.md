@@ -1,0 +1,3 @@
+# Pregunta 7: 
+
+Un algoritmo Las Vegas tiene tiempo esperado a lo sumo T para toda entrada. Usando Markov, construye un algoritmo que siempre termina en tiempo 2T y responde bien con probabilidad al menos 1/2 (y si no, dice "no sé"). Después, repitiendo con monedas nuevas, uno que termina en tiempo 2kT y responde con probabilidad al menos 1 - 2^(-k). ¿Qué tienen que cumplir las repeticiones para que la cuenta valga?

@@ -1,0 +1,3 @@
+# Pregunta 7: 
+
+**[entrada que rompe]** (capítulos 10 y 11) Para el conjunto independiente de peso máximo en un árbol se propone el goloso "toma el vértice de mayor peso, borra a sus vecinos y repite". (a) En un camino de tres vértices, encuentra los conjuntos $A$ y $B$ donde falla (I3), construye los pesos del Teorema 2 del capítulo 10, y compara lo que da el goloso con lo que da la recurrencia del capítulo 11, §3. (b) Construye una familia de árboles donde el goloso obtiene una fracción del óptimo tan chica como se quiera. (c) Las estrellas no atraparon el error plantado del capítulo 11, §5. ¿Atrapan a este goloso? ¿Por qué la respuesta es distinta?

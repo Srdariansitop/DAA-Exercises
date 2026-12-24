@@ -1,0 +1,3 @@
+# Pregunta 4: 
+
+**[demostración]** (capítulos 9, 10 y 11) Hay $n$ intervalos $[s_i, f_i)$, y llamamos independiente a un conjunto de intervalos que no se solapan dos a dos. (a) Demuestra que es un sistema de independencia y que no es un matroide. (b) El ejercicio 6 del capítulo 9 demuestra que tomar el que termina primero da la mayor cantidad de intervalos. ¿Por qué eso no contradice el Teorema 2 del capítulo 10? (c) Ahora cada intervalo tiene un peso $w_i \ge 0$. Da una instancia donde el goloso por peso falla y otra donde falla el que termina primero. (d) Resuelve el caso con pesos con una programación dinámica: di el estado, la recurrencia, demuestra el principio de optimalidad para ese estado como en el capítulo 11, §4, y da el costo.

@@ -1,0 +1,3 @@
+# Pregunta 5: 
+
+**[demostración]** (capítulos 10 y 13) Sea $M$ el emparejamiento que tiene Dinic sobre la red bipartita del capítulo 13, §12, después de algunas fases, y $M^*$ uno máximo. (a) Demuestra que después de la primera fase $M$ es maximal: ninguna arista del grafo tiene sus dos extremos libres. ¿Qué fracción de $|M^*|$ garantiza eso? Compáralo con lo que garantiza el goloso del capítulo 10, §10, y su ejercicio 10. (b) Sea $j$ el número de aristas de $M$ en un camino de aumento más corto. Demuestra que $|M| \ge \frac{j}{j+1} |M^*|$, con los Lemas 5 y 6 y la descomposición en caminos de la §12. (c) Usa el Lema 3 del capítulo 13 y la paridad de las distancias en la red bipartita para decir qué fracción de $|M^*|$ garantiza Dinic si se detiene después de $p$ fases.

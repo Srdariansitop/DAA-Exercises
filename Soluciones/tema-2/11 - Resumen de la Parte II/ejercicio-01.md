@@ -1,0 +1,3 @@
+# Pregunta 1: 
+
+**[traza]** (capítulos 7 y 15) Alguien afirma que $(1 + 2x + 3x^2)(4 + 5x) = 6 + 10x + 23x^2 + 15x^3.$ (a) Comprueba la afirmación como en el capítulo 15: evalúa los dos lados en $r = 4$ en $\mathbb Z_{17}$. (b) Encuentra todos los $r \in \mathbb Z_{17}$ para los que la comprobación dice "sí", y compara esa fracción con la cota $d/p$ del capítulo 7, §13. (c) Da un polinomio de grado 3, distinto del producto también en $\mathbb Z_{17}$, que pase la comprobación con la mayor probabilidad posible. ¿Alcanza la cota? ¿Qué afirmaciones falsas sobre los enteros no ve nunca la comprobación módulo 17? (d) ¿Cuántas rondas independientes hacen falta, según la cota, para que el error baje de $10^{-6}$? ¿Y si las rondas usan todas el mismo $r$?

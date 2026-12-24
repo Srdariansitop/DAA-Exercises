@@ -1,0 +1,3 @@
+# Pregunta 2: 
+
+**[entrada que rompe]** (capítulos 9 y 12) Para el árbol binario de búsqueda óptimo del capítulo 12, §2, se proponen dos golosos que eligen la raíz y siguen por recursión en cada lado: (i) la clave más buscada; (ii) la clave que deja más liviano el más pesado de sus dos subárboles. (a) Para cada regla, encuentra frecuencias distintas entre sí, y sin empates en la regla (ii), donde no da el óptimo, y calcula los dos costos con la recurrencia de la §2. (b) Intenta para la regla (i) un argumento de intercambio como el del capítulo 9, §5: intercambiar en un árbol óptimo la raíz con la clave más buscada. ¿Qué paso no se puede escribir?

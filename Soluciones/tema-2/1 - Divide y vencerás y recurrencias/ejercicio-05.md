@@ -1,0 +1,3 @@
+# Pregunta 5: 
+
+Una versión de la selección reparte los elementos en menores que x y mayores que x, sin cubeta de iguales. Si k es el número de menores devuelve x; si es menor, sigue en los menores; si no, sigue en los mayores con k menos los menores menos 1. Pasa miles de pruebas con elementos distintos. Construye la entrada más corta en la que falla, y explica qué hace la cubeta de iguales de la §9 que esta versión no hace.

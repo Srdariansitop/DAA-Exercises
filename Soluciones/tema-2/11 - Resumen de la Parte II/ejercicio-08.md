@@ -1,0 +1,3 @@
+# Pregunta 8: 
+
+**[implementar y medir]** (capítulos 13 y 14) Corre Dinic (capítulo 13, §8) y push-relabel FIFO con relabel global y gap (capítulo 14, §9 y §11) sobre tres familias: las escaleras bipartitas del capítulo 13, §12, el embudo del capítulo 14, §11, y redes en capas al azar. Cuenta fases y aristas examinadas en Dinic, y empujes y subidas de altura en push-relabel, para al menos cinco tamaños por familia. Para cada familia y cada algoritmo, di cuál de las cotas $O(E \sqrt V)$, $O(V^2 E)$ y $O(V^3)$ se aplica y qué tan cerca queda lo medido. Informa los tiempos también, y explica por qué los conteos son más fiables que los segundos para comparar con las cotas.

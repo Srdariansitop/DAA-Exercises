@@ -1,0 +1,3 @@
+# Pregunta 10: 
+
+**[modelar] ★** (capítulos 10 y 13) Hay $n$ tareas de duración 1, la tarea $i$ con plazo $d_i$ y penalización $w_i$, y ahora hay $m$ máquinas iguales. (a) Modela la factibilidad de un conjunto como un emparejamiento bipartito entre tareas y turnos $(\text{máquina}, \text{instante})$. (b) Generaliza el Lema 3 del capítulo 10: demuestra que $S$ es factible si y solo si $N_t(S) \le m\,t$ para todo $t$. Para la dirección difícil, usa Max-Flow Min-Cut del capítulo 13 sobre la red de (a). (c) Demuestra que los conjuntos factibles forman un matroide. (d) Da el algoritmo que minimiza la penalización total y su costo, con dos oráculos: el conteo de (b) y Hopcroft-Karp sobre la red de (a). Da el costo de cada uno por consulta y en total. ¿Cuál conviene?

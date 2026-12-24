@@ -1,0 +1,3 @@
+# Pregunta 6: 
+
+**[cambio de hipótesis]** (capítulos 9 y 10) En las tareas con plazos del capítulo 10, §8, todas duran 1. Ahora la tarea $i$ dura $t_i \ge 1$ y tiene plazo $d_i$, y un conjunto es factible si sus tareas se pueden hacer una tras otra terminando cada una a tiempo. (a) Con el teorema del retraso máximo del capítulo 9, da un oráculo de costo $O(n \log n)$ que decida si un conjunto es factible. (b) Demuestra que los conjuntos factibles ya no forman un matroide, con una instancia de tres tareas. (c) Construye con el Teorema 2 del capítulo 10 los pesos que hacen fallar al goloso en tu instancia, y comprueba que falla. (d) Si todas las tareas duran lo mismo, $t_i = t$, ¿se recupera el matroide? Demuéstralo o da un contraejemplo.
