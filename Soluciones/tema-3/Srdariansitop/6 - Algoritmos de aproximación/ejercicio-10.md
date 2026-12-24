@@ -1,0 +1,3 @@
+# Pregunta 10: 
+
+Una ciudad quiere ubicar bases de ambulancias en algunas de sus 60 policlínicas. Se conocen los tiempos de viaje entre cada par de policlínicas por la red de calles. (a) La dirección de salud pide el menor número de bases tal que toda policlínica quede a lo sumo a 10 minutos de una base. (b) El presupuesto alcanza para 6 bases, y se quiere que el peor tiempo de llegada sea el menor posible. Modela cada versión como uno de los problemas del capítulo, di qué algoritmo usarías y qué garantía da. ¿Cumplen los tiempos de viaje la hipótesis que necesita el teorema 6 si se miden como caminos más cortos en la red, y qué cambia si se miden en un solo sentido de calles con dirección única?

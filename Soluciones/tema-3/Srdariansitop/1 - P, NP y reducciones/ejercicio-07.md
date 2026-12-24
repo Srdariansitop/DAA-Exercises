@@ -1,0 +1,3 @@
+# Pregunta 7: 
+
+★ En 2-SAT cada cláusula tiene a lo sumo dos literales. Construye el **grafo de implicaciones**: un vértice por literal, y por cada cláusula $(a \lor b)$ las aristas $\lnot a \to b$ y $\lnot b \to a$; una cláusula $(a)$ cuenta como $(a \lor a)$. Demuestra que la fórmula es satisfacible si y solo si ninguna variable $x$ está en la misma componente fuertemente conexa que $\lnot x$, y deduce un algoritmo en tiempo lineal en el tamaño de la fórmula (las componentes fuertemente conexas se calculan con dos DFS, por el algoritmo de Kosaraju). Impleméntalo y pruébalo contra la fuerza bruta en fórmulas al azar de hasta 12 variables.

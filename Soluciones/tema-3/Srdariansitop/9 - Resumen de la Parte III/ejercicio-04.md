@@ -1,0 +1,3 @@
+# Pregunta 4: 
+
+[demostración] Un **conjunto dominante** de $G$ es un $D \subseteq V$ tal que todo vértice está en $D$ o tiene un vecino en $D$. (a) Escribe el problema del dominante mínimo como un caso de set cover que conserva el costo de cada solución, y deduce un algoritmo polinomial de razón $H_n$. (b) El capítulo 21, §9 reduce el dominante a k-center con distancias 1 y 2, y k-center tiene una 2-aproximación. Un compañero concluye que el dominante mínimo tiene una aproximación de razón constante. Encuentra el paso que falla en su argumento: di qué mide la razón en cada problema y qué hace la reducción con cada medida. (18, 21)

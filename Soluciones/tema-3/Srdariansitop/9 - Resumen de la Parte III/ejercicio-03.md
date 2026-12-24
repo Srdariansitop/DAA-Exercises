@@ -1,0 +1,3 @@
+# Pregunta 3: 
+
+[demostración] El algoritmo siguiente busca un conjunto independiente grande: calcula un vertex cover $C$ con `cubrimiento_emparejamiento` y devuelve $V - C$. (a) Demuestra que devuelve un conjunto independiente. (b) Da una familia de grafos, uno para cada $n$ par, donde devuelve el conjunto vacío y el máximo tiene $n/2$ vértices; concluye que no tiene razón constante. (c) Demuestra que si el cubrimiento mínimo de $G$ tiene a lo sumo $n/3$ vértices, el conjunto que devuelve tiene al menos la mitad de los vértices de uno máximo. (d) El teorema 6 del capítulo 16 usa la misma relación entre los dos problemas. Explica qué conserva esa reducción y qué no, y por qué eso no contradice que la reducción sea correcta. (16, 21)

@@ -1,0 +1,3 @@
+# Pregunta 10: 
+
+Una empresa evalúa 80 proyectos, cada uno con un costo en pesos de hasta $10^9$ y un beneficio estimado, con un presupuesto fijo. (a) Modela la elección y compara la tabla por capacidad, la tabla por valores y el FPTAS. ¿Cuál usarías si los beneficios se estiman con un error de un 5 %, y con qué $\varepsilon$? (b) La misma empresa tiene 30 camiones idénticos y 90 contenedores; cada uno ocupa más de un cuarto y menos de la mitad de un camión, entre todos llenan exactamente los 30, y cada camión tiene que salir lleno. Di qué problema es y qué puedes esperar de un algoritmo polinomial.

@@ -1,0 +1,3 @@
+# Pregunta 7: 
+
+[cambio de hipótesis] Supón que todos los números de la entrada se escriben en unario, de modo que el número $a$ ocupa $a$ símbolos. (a) Decide cuáles de estos problemas quedan en P: suma de subconjuntos, partición, mochila, 3-PARTICIÓN, el makespan con $m$ parte de la entrada, y el TSP con distancias 1 y 2. Justifica cada uno con un algoritmo o con un teorema del libro. (b) ¿Sigue siendo polinomial la reducción de 3-SAT a suma de subconjuntos del capítulo 19, §8, si su salida se escribe en unario? ¿Y la de 3-PARTICIÓN al makespan del capítulo 23, §8? (c) ¿Qué pasa con el FPTAS de la mochila del capítulo 23 en este modelo? (16, 19, 20, 23)

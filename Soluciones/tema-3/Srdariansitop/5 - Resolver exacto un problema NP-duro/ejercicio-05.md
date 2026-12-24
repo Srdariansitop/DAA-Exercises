@@ -1,0 +1,3 @@
+# Pregunta 5: 
+
+[modelar] Mejora `independiente_max` con vértices de grado bajo. (a) Demuestra que un vértice de grado 0 o 1 está en algún conjunto independiente máximo, así que se puede meter sin ramificar. (b) Sea $v$ de grado 2 con vecinos $u$ y $w$. Demuestra que si $u$ y $w$ son adyacentes, hay un máximo que contiene a $v$; y si no lo son, hay un máximo que contiene a $v$ o contiene a $u$ y a $w$ a la vez. (c) Escribe el vector de la regla (b) cuando todos los grados son al menos 2 y usa el ejercicio 4. ¿Mejora la base del teorema 7 del algoritmo completo? Di qué rama manda y qué habría que cambiar para mejorarla.

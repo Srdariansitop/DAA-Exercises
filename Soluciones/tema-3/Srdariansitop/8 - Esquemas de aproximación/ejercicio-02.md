@@ -1,0 +1,3 @@
+# Pregunta 2: 
+
+En la versión de optimización de suma de subconjuntos se dan enteros positivos $a_1, \dots, a_n$ y una meta $T$, y se busca el subconjunto de mayor suma que no pase de $T$. El algoritmo exacto mantiene la lista ordenada de las sumas posibles que no pasan de $T$. Modifícalo para que, después de cada número, **recorte** la lista: con $\delta = \varepsilon/(2n)$, borra cada suma $y$ para la que quedó otra $z$ con $y/(1 + \delta) \le z < y$. Demuestra que la lista recortada tiene una longitud polinomial en $n$, $1/\varepsilon$ y $\log T$, y que el resultado es al menos $(1 - \varepsilon)$ veces el óptimo. Impleméntalo y compáralo con `fptas_mochila` usando $p_i = v_i = a_i$.

@@ -1,0 +1,3 @@
+# Pregunta 8: 
+
+[implementar y medir] ★ Escribe un branch and bound para vertex cover mínimo, que ramifica en una arista como `cover_k` y poda un nodo cuando lo elegido más una cota inferior del grafo que queda no mejora lo mejor visto. Usa dos cotas: el tamaño de un emparejamiento maximal del grafo que queda (21, lema 1), y el óptimo de la relajación lineal con `relajacion` del capítulo 22, §11. (a) Demuestra que las dos son cotas inferiores válidas, y que para todo emparejamiento $M$ de un grafo la relajación vale al menos $|M|$. (b) Demuestra que el algoritmo es exacto, adaptando el teorema 3 del capítulo 20 a minimizar. (c) Mide nodos y tiempo con cada cota en grafos al azar de 10 a 30 vértices, y di cuándo compensa la cota más fuerte su costo. (20, 21, 22)

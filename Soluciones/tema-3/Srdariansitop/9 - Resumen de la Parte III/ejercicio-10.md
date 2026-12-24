@@ -1,0 +1,3 @@
+# Pregunta 10: 
+
+[modelar] Un laboratorio de cómputo tiene cuatro servidores iguales y recibe cada noche unos 200 trabajos con su duración estimada. (a) Hay que repartirlos para que el último termine lo antes posible. (b) Algunas noches hay más trabajo del que cabe en 8 horas por servidor, y se aceptan los trabajos que más beneficio dan sin pasarse; supón primero un solo servidor. (c) Un técnico recorre cada mañana los 12 locales donde están los equipos, con los tiempos de caminata entre ellos, y vuelve al inicio. Para cada parte, di qué problema de la Parte III es, qué algoritmo usarías (exacto, con razón o un esquema), qué garantía y qué tiempo tiene, y qué cambia si en lugar de 4 servidores fueran 200, o si en lugar de 12 locales fueran 120. (11, 21, 22, 23)

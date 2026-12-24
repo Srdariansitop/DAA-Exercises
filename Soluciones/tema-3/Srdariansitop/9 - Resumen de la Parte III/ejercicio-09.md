@@ -1,0 +1,3 @@
+# Pregunta 9: 
+
+[implementar y medir] Compón la reducción de 3-SAT a conjunto independiente del capítulo 18, §2 con `independiente_max` del capítulo 20, §10, y úsalo para decidir fórmulas al azar con $n$ de 3 a 6 variables y $m = 2n$ y $m = 4n$ cláusulas. Cuenta las llamadas a `rec` y compáralas con los $2^n$ casos de la fuerza bruta sobre la fórmula y con la cota $2\alpha^{3m}$ del teorema 7 del capítulo 20. Explica lo que ves con el tamaño de la instancia que produce la reducción. ¿Por qué el teorema 8 del capítulo 20 puede usar esta misma reducción para pasar la ETH, si como algoritmo es tan mala? (17, 18, 20)

@@ -1,0 +1,3 @@
+# Pregunta 1: 
+
+[traza] Sea $C_5$ el ciclo de vértices $0, 1, 2, 3, 4$ con aristas $(0,1), (1,2), (2,3), (3,4), (0,4)$, en ese orden. (a) Corre `cubrimiento_emparejamiento` del capítulo 21, §3. (b) Corre `cover_k` del capítulo 20, §8 con $k = 2$ y con $k = 3$, y dibuja los dos árboles con su número de nodos. (c) Encuentra el óptimo de la relajación lineal del capítulo 22, §10 y demuestra que lo es, y aplica el redondeo del teorema 7 del capítulo 22. (d) Con el lema 5 del capítulo 16, da un conjunto independiente máximo. Escribe en una tabla el tamaño que devuelve cada método, el óptimo y la razón. ¿Cuál de los métodos con garantía 2 queda más cerca de su garantía en esta entrada, y por qué? (16, 20, 21, 22)
