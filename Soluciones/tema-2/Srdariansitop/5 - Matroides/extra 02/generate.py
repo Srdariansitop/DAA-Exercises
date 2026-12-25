@@ -153,6 +153,7 @@ def caracterizacion(nmax=5, extra6=3000, semilla=0):
         E = [e for e in K6 if rng.random() < .3]
         assert es_matroide(familia(E, es_emparejamiento)) == (not tiene_camino_de_tres(E))
         total += 1
+    print("  de ellos, con a lo sumo 5 vértices:", total - extra6, "; al azar con 6:", extra6)
     return total
 
 
